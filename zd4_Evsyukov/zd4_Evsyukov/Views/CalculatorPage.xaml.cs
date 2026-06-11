@@ -12,8 +12,11 @@ namespace zd4_Evsyukov.Views
     [XamlCompilation(XamlCompilationOptions.Compile)]
     public partial class CalculatorPage : ContentPage
     {
+        private string _userLastName;
+        private string _userFirstName;
         public CalculatorPage()
         {
+
             InitializeComponent();
             if (ProcentSlider != null)
             {             
@@ -26,6 +29,18 @@ namespace zd4_Evsyukov.Views
                 PaymentTypePicker.SelectedIndex = 0;
             }
         }
+
+        // конструктор с передачей данных пользователя
+        public CalculatorPage(string lastName, string firstName)
+        {
+            InitializeComponent();
+            _userLastName = lastName;
+            _userFirstName = firstName;
+
+            //приветствие
+            WelcomeLabel.Text = $"Здравствуйте, {lastName} {firstName}!";
+        }
+
 
         private void CalculateLoan()
         {
@@ -105,6 +120,11 @@ namespace zd4_Evsyukov.Views
             if (RateLabel == null) return;
             RateLabel.Text = $"{Math.Round(e.NewValue, 1)}%";
             CalculateLoan();
+        }
+
+        private async void CurrencyButton_Clicked(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(new CurrencyPage());
         }
     }
 }

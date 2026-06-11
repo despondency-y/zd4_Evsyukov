@@ -1,11 +1,17 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="zd4_Evsyukov.Views.CalculatorPage">
+             x:Class="zd4_Evsyukov.Views.CalculatorPage" 
+             Title="Кредитный калькулятор">
+    <ContentPage.Resources>
+        <StyleSheet Source="/Views/styles.css" />
+    </ContentPage.Resources>
     <ContentPage.Content>
         <ScrollView>
-            <StackLayout Padding="20" Spacing="10">
+            <StackLayout StyleClass="calculatorLayout" Padding="20" Spacing="10">
 
+                <Label x:Name="WelcomeLabel" StyleClass="calculatorTitle"/>
+                
                 <Label Text="Сумма кредита:"/>
                 <Entry x:Name="AmountEntry" Keyboard="Numeric" Placeholder="Введите сумму" TextChanged="AmountEntry_TextChanged"/>
 
@@ -30,6 +36,13 @@
                     <Label x:Name="OverpaymentLabel" Text="Переплата: ...." />
                 </StackLayout>
 
+                <Button x:Name="CurrencyButton" 
+                        Text="Курсы валют"
+                        BackgroundColor="LightBlue"
+                        TextColor="White"
+                        FontSize="16"
+                        Margin="0,20,0,0"
+                        Clicked="CurrencyButton_Clicked"/>
             </StackLayout>
         </ScrollView>
     </ContentPage.Content>

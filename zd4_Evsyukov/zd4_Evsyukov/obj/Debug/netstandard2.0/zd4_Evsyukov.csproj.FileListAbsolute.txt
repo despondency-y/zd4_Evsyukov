@@ -20,3 +20,5 @@ C:\Users\st310-11\Desktop\zd4_Evsyukov\zd4_Evsyukov\zd4_Evsyukov\zd4_Evsyukov\ob
 C:\Users\st310-11\Desktop\zd4_Evsyukov\zd4_Evsyukov\zd4_Evsyukov\zd4_Evsyukov\obj\Debug\netstandard2.0\zd4_Evsyukov.dll
 C:\Users\st310-11\Desktop\zd4_Evsyukov\zd4_Evsyukov\zd4_Evsyukov\zd4_Evsyukov\obj\Debug\netstandard2.0\refint\zd4_Evsyukov.dll
 C:\Users\st310-11\Desktop\zd4_Evsyukov\zd4_Evsyukov\zd4_Evsyukov\zd4_Evsyukov\obj\Debug\netstandard2.0\zd4_Evsyukov.pdb
+C:\Users\st310-11\Desktop\zd4_Evsyukov\zd4_Evsyukov\zd4_Evsyukov\zd4_Evsyukov\obj\Debug\netstandard2.0\zd4_Evsyukov.sourcelink.json
+C:\Users\st310-11\Desktop\zd4_Evsyukov\zd4_Evsyukov\zd4_Evsyukov\zd4_Evsyukov\obj\Debug\netstandard2.0\Views\styles.css.g.cs

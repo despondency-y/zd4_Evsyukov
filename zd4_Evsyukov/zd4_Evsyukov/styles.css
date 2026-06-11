@@ -1,0 +1,81 @@
+﻿/* Глобальные стили страницы */
+^contentpage {
+    background-color: lightgray;
+}
+
+/* Стили для главной страницы входа */
+#welcomeLayout {
+    margin: 30 20;
+    padding: 20;
+    background-color: lightgray;
+}
+
+#headerLabel {
+    font-size: 28;
+    font-weight: bold;
+    color: black;
+    text-align: center;
+    margin-bottom: 30;
+}
+
+/* Поля ввода и подписи */
+.inputLabel {
+    font-size: 14;
+    color: black;
+    margin-top: 10;
+    margin-bottom: 5;
+}
+
+.inputEntry {
+    background-color: lightgray;
+    padding: 12;
+    border-color: black;
+    border-width: 1;
+}
+
+.errorLabel {
+    color: #FF5722;
+    font-size: 12;
+    margin-top: 5;
+}
+
+/* Кнопка входа */
+.signinButton {
+    background-color: white;
+    color: white;
+    font-size: 16;
+    font-weight: bold;
+    padding: 12;
+    margin-top: 20;
+}
+
+/* Стили для страницы калькулятора */
+.calculatorLayout {
+    padding: 20;
+}
+
+.calculatorTitle {
+    font-size: 24;
+    font-weight: bold;
+    color: #2196F3;
+    text-align: center;
+    margin-bottom: 20;
+}
+
+.resultLabel {
+    font-size: 16;
+    font-weight: bold;
+    color: #4CAF50;
+    margin-top: 10;
+}
+
+/* Стили для страницы курсов валют */
+.currencyLayout {
+    padding: 20;
+}
+
+.currencyValue {
+    font-size: 18;
+    font-weight: bold;
+    color: #333333;
+}

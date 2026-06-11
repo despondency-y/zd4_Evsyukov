@@ -14,20 +14,9 @@ namespace zd4_Evsyukov
         public App()
         {
             InitializeComponent();
-            DependencyService.Register<MockDataStore>();
-
-            var tabbedPage = new TabbedPage();
-
-            Xamarin.Forms.PlatformConfiguration.AndroidSpecific.TabbedPage.SetToolbarPlacement(
-                tabbedPage,
-                Xamarin.Forms.PlatformConfiguration.AndroidSpecific.ToolbarPlacement.Top
-            );
-            tabbedPage.Children.Add(new CalculatorPage { Title = "Калькулятор" });
-            tabbedPage.Children.Add(new CurrencyPage { Title = "Курсы валют" });
-
-            MainPage = tabbedPage;
-            //DependencyService.Register<MockDataStore>();
-            //MainPage = new CalculatorPage();
+            // Используем NavigationPage для навигации
+            // Начинаем со страницы LoginPage
+            MainPage = new NavigationPage(new zd4_Evsyukov.Views.LoginPage());
         }
 
         protected override void OnStart()
