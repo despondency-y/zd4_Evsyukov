@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="zd4_Evsyukov.Views.CurrencyPage">
+    <ContentPage.Content>
+        <Grid Padding="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Левая колонка -->
+            <StackLayout Grid.Column="0" VerticalOptions="Start" Spacing="15">
+                <Label Text="Центробанк РФ:" FontAttributes="Bold" FontSize="Medium" />
+                <Label Text="USD  80.000" FontSize="Small" x:Name="UsdLabel" />
+                <Label Text="EUR  86.000" FontSize="Small" x:Name="EurLabel" />
+            </StackLayout>
+
+            <!-- Правая колонка -->
+            <StackLayout Grid.Column="1" VerticalOptions="Start" HorizontalOptions="Center" Spacing="10">
+                <Label Text="Текущая дата:" FontAttributes="Bold" HorizontalOptions="Center" />
+                <DatePicker x:Name="CurrencyDatePicker" 
+                            Format="dd/MM/yyyy" 
+                            DateSelected="OnDateSelected" />
+            </StackLayout>
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>
