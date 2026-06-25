@@ -1,0 +1,222 @@
+﻿/* ОБЩИЕ СТИЛИ СТРАНИЦ КАРКАСА */
+navigationpage, contentpage, carouselpage {
+    background-color: #21262D;
+    bar-background-color: #21262D;
+    bar-text-color: #ffffff;
+}
+
+label, button, entry, radiobutton {
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Белые заголовки секций на темном фоне */
+.sectionTitle {
+    font-size: 16;
+    font-weight: bold;
+    color: #ffffff;
+    margin-top: 15;
+    margin-bottom: 5;
+}
+
+/* СТРАНИЦА WELCOME PAGE */
+.welcomeContainer {
+    background-color: #21262D;
+}
+
+.welcomeTitle {
+    font-size: 26;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.welcomeSubtitle {
+    font-size: 15;
+    color: #BDC3C7;
+}
+
+.welcomeEntry {
+    background-color: #ffffff;
+    color: #2C3E50;
+    font-size: 16;
+    height: 45;
+}
+
+.signInBtn {
+    background-color: #FF3B56;
+    color: #ffffff;
+    font-size: 16;
+    font-weight: bold;
+    height: 45;
+}
+
+/* СТРАНИЦА С ЛОГИНОМ*/
+.greetingContainer, .elementsContainer {
+    background-color: #21262D;
+}
+
+.greetingTitle {
+    font-size: 28;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.greetingSubtitle {
+    font-size: 14;
+    color: #BDC3C7;
+}
+
+/* СЛАЙДЕРЫ  */
+.sliderLabel {
+    font-size: 14;
+    color: #BDC3C7;
+}
+
+.sliderValue {
+    font-size: 14;
+    font-weight: bold;
+    color: #4AA3DF;
+}
+
+.simpleSlider, .circleSlider, .dotsSlider {
+    thumb-color: #4AA3DF;
+    minimum-track-color: #4AA3DF;
+    maximum-track-color: #444c56;
+}
+
+.rangeSliderLow {
+    thumb-color: #4AA3DF;
+    minimum-track-color: #4AA3DF;
+    maximum-track-color: #444c56;
+}
+
+.rangeSliderHigh {
+    thumb-color: #4AA3DF;
+    minimum-track-color: #444c56;
+    maximum-track-color: #4AA3DF;
+}
+
+/* DROPDOWN */
+.customDropdownBtn {
+    background-color: #4AA3DF;
+    color: #ffffff;
+    font-weight: bold;
+    border-radius: 4;
+    height: 40;
+}
+
+.dropdownContainer {
+    background-color: #ffffff;
+    border-radius: 4;
+    padding: 0;
+    margin-top: 2;
+}
+
+.dropdownItem {
+    background-color: transparent;
+    color: #7F8C8D;
+    height: 40;
+}
+
+.dropdownItemActive {
+    background-color: #4AA3DF;
+    color: #ffffff;
+    height: 40;
+}
+
+/*  РАДИО И ЧЕКБОКСЫ */
+.radioGroup, .checkboxGroup {
+    background-color: transparent;
+}
+
+.customRadio, .customCheck {
+    color: #4AA3DF;
+}
+
+.selectionLabel {
+    font-size: 14;
+    color: #BDC3C7;
+}
+
+/* ОБЫЧНЫЕ КНОПКИ */
+.btn-solid-red {
+    background-color: #FF3B56;
+    color: #ffffff;
+    font-weight: bold;
+    height: 44;
+    border-radius: 22;
+}
+
+.btn-flat-gray {
+    background-color: #444c56;
+    color: #ffffff;
+    font-weight: bold;
+    height: 44;
+    border-radius: 22;
+}
+
+.btn-outline-dark-text {
+    background-color: transparent;
+    border-color: #FF3B56;
+    border-width: 2;
+    color: #ffffff;
+    font-weight: bold;
+    height: 44;
+    border-radius: 22;
+}
+
+.btn-outline-red-text {
+    background-color: transparent;
+    border-color: #FF3B56;
+    border-width: 2;
+    color: #FF3B56;
+    font-weight: bold;
+    height: 44;
+    border-radius: 22;
+}
+
+/* КРУГЛЫЕ КНОПКИ  */
+.circleButtonsGrid {
+    background-color: transparent;
+}
+
+.circle-red {
+    width: 46;
+    height: 46;
+    border-radius: 23;
+    background-color: #FF3B56;
+    color: #ffffff;
+}
+
+.circle-gray {
+    width: 46;
+    height: 46;
+    border-radius: 23;
+    background-color: #444c56;
+    color: #ffffff;
+}
+
+.circle-outline-dark {
+    width: 46;
+    height: 46;
+    border-radius: 23;
+    background-color: transparent;
+    border-color: #FF3B56;
+    border-width: 2;
+    color: #ffffff;
+}
+
+.circle-outline-red {
+    width: 46;
+    height: 46;
+    border-radius: 23;
+    background-color: transparent;
+    border-color: #FF3B56;
+    border-width: 2;
+    color: #FF3B56;
+}
+
+.circle-red, .circle-gray, .circle-outline-dark, .circle-outline-red {
+    flex-basis: 22%;
+    margin: 5;
+    text-align: center;
+}

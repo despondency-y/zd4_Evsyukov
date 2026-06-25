@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="zad5_2_Evsyukov.Views.WelcomePage">
+
+    <StackLayout StyleClass="welcomeContainer" Padding="30" Spacing="20" VerticalOptions="Center">
+        <Label Text="Добро пожаловать!" StyleClass="welcomeTitle" HorizontalOptions="Center"/>
+        <Label Text="Введите ваше имя" StyleClass="welcomeSubtitle" HorizontalOptions="Center"/>
+
+        <Entry x:Name="UsernameEntry" Placeholder="Имя пользователя" StyleClass="welcomeEntry"/>
+
+        <Button x:Name="SignInButton" Text="ВОЙТИ" StyleClass="signInBtn" Clicked="SignInButton_Clicked"/>
+
+        <Label x:Name="ErrorLabel" Text="" TextColor="#E91E63" IsVisible="False" HorizontalOptions="Center"/>
+    </StackLayout>
+</ContentPage>

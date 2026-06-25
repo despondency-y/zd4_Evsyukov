@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<CarouselPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="zad5_2_Evsyukov.Views.MainCarouselPage"
+             Title="Главная">
+
+    <!-- СТРАНИЦА 1: ПРИВЕТСТВИЕ -->
+    <ContentPage Title="Приветствие">
+        <StackLayout StyleClass="greetingContainer" Padding="30" Spacing="20" VerticalOptions="Center" HorizontalOptions="Center">
+            <Label x:Name="GreetingLabel" StyleClass="greetingTitle" HorizontalOptions="Center"/>
+            <Label Text="Свайпните влево для продолжения" StyleClass="greetingSubtitle" HorizontalOptions="Center"/>
+        </StackLayout>
+    </ContentPage>
+
+    <!-- СТРАНИЦА 2: ВСЕ ЭЛЕМЕНТЫ -->
+    <ContentPage Title="Элементы">
+        <ScrollView>
+            <StackLayout Padding="20" Spacing="20" StyleClass="elementsContainer">
+
+                <!-- СЛАЙДЕРЫ -->
+                <Label Text="СЛАЙДЕРЫ" StyleClass="sectionTitle"/>
+
+                <!-- 1. Обычный слайдер -->
+                <Label Text="Обычный слайдер:" StyleClass="sliderLabel"/>
+                <Slider x:Name="SimpleSlider" Minimum="0" Maximum="100" Value="50" 
+                        ValueChanged="OnSliderValueChanged" StyleClass="simpleSlider"/>
+                <Label x:Name="SimpleSliderLabel" Text="50" StyleClass="sliderValue"/>
+
+                <!-- 2. Слайдер с кружком на конце -->
+                <Label Text="Слайдер с кружком:" StyleClass="sliderLabel"/>
+                <Slider x:Name="CircleSlider" Minimum="0" Maximum="100" Value="30"
+                        ValueChanged="OnSliderValueChanged" StyleClass="circleSlider"/>
+                <Label x:Name="CircleSliderLabel" Text="30" StyleClass="sliderValue"/>
+
+                <!-- 3. Слайдер с точками -->
+                <Label Text="Слайдер с точками:" StyleClass="sliderLabel"/>
+                <Slider x:Name="DotsSlider" Minimum="0" Maximum="100" Value="70"
+                        ValueChanged="OnSliderValueChanged" StyleClass="dotsSlider"/>
+                <Label x:Name="DotsSliderLabel" Text="70" StyleClass="sliderValue"/>
+
+                <!-- 4. Двойной слайдер (RangeSlider) -->
+                <Label Text="Двойной слайдер:" StyleClass="sliderLabel"/>
+                <StackLayout Orientation="Horizontal" StyleClass="rangeSliderContainer">
+                    <Slider x:Name="RangeSliderLow" Minimum="0" Maximum="100" Value="20"
+                            ValueChanged="OnRangeSliderChanged" StyleClass="rangeSliderLow"/>
+                    <Slider x:Name="RangeSliderHigh" Minimum="0" Maximum="100" Value="80"
+                            ValueChanged="OnRangeSliderChanged" StyleClass="rangeSliderHigh"/>
+                </StackLayout>
+                <Label x:Name="RangeSliderLabel" Text="20 - 80" StyleClass="sliderValue"/>
+
+                <!-- DROPDOWN -->
+                <Label Text="ВЫБОР ИЗ СПИСКА" StyleClass="sectionTitle"/>
+                <Grid RowDefinitions="Auto, Auto">
+                    <!-- Кнопка-шапка списка -->
+                    <Button Grid.Row="0" x:Name="DropdownBtn" Text="DROPDOWN  ∨" Clicked="OnDropdownToggleClicked" StyleClass="customDropdownBtn"/>
+
+                    <!-- Самораскрывающееся меню -->
+                    <Frame Grid.Row="1" x:Name="DropdownContent" IsVisible="False" StyleClass="dropdownContainer">
+                        <StackLayout Spacing="0">
+                            <Button Text="Select One" StyleClass="dropdownItem" Clicked="OnDropdownItemSelected"/>
+                            <Button Text="Select Two" StyleClass="dropdownItemActive" Clicked="OnDropdownItemSelected"/>
+                            <Button Text="Select Three" StyleClass="dropdownItem" Clicked="OnDropdownItemSelected"/>
+                            <Button Text="Select Four" StyleClass="dropdownItem" Clicked="OnDropdownItemSelected"/>
+                        </StackLayout>
+                    </Frame>
+                </Grid>
+
+                <!-- КНОПКИ ПЕРЕКЛЮЧЕНИЯ ON/OFF -->
+                <Label Text="КНОПКИ ПЕРЕКЛЮЧЕНИЯ" StyleClass="sectionTitle"/>
+                <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto, Auto" RowSpacing="10" StyleClass="toggleContainerGrid">
+
+                    <!-- Ряд 1: Switch -->
+                    <Switch Grid.Row="0" Grid.Column="0" IsToggled="True" OnColor="#4AA3DF" HorizontalOptions="Center"/>
+                    <Switch Grid.Row="0" Grid.Column="1" IsToggled="False" OnColor="#4AA3DF" HorizontalOptions="Center"/>
+
+                    <!-- Ряд 2: Switch  -->
+                    <Switch Grid.Row="1" Grid.Column="0" IsToggled="True" OnColor="#4AA3DF" Visual="Material" HorizontalOptions="Center"/>
+                    <Switch Grid.Row="1" Grid.Column="1" IsToggled="False" OnColor="#4AA3DF" Visual="Material" HorizontalOptions="Center"/>
+
+                    <!-- Ряд 3: Switch -->
+                    <Switch Grid.Row="2" Grid.Column="0" IsToggled="True" OnColor="#4AA3DF" HorizontalOptions="Center"/>
+                    <Switch Grid.Row="2" Grid.Column="1" IsToggled="False" OnColor="#4AA3DF" HorizontalOptions="Center"/>
+                </Grid>
+
+                <!-- RADIOBUTTONS -->
+                <Label Text="RADIOBUTTONS" StyleClass="sectionTitle"/>
+                <StackLayout Orientation="Horizontal" StyleClass="radioGroup">
+                    <RadioButton x:Name="Radio1" Content="Вариант 1" GroupName="Options" 
+                                 CheckedChanged="OnRadioChanged" StyleClass="customRadio"/>
+                    <RadioButton x:Name="Radio2" Content="Вариант 2" GroupName="Options" 
+                                 CheckedChanged="OnRadioChanged" StyleClass="customRadio"/>
+                </StackLayout>
+                <Label x:Name="RadioSelectionLabel" Text="Ничего не выбрано" StyleClass="selectionLabel"/>
+
+                <!-- CHECKBOXES -->
+                <Label Text="CHECKBOXES" StyleClass="sectionTitle"/>
+                <StackLayout Orientation="Horizontal" StyleClass="checkboxGroup">
+                    <CheckBox x:Name="Check1" CheckedChanged="OnCheckChanged" StyleClass="customCheck"/>
+                    <Label Text="Опция A" VerticalOptions="Center"/>
+                    <CheckBox x:Name="Check2" CheckedChanged="OnCheckChanged" StyleClass="customCheck"/>
+                    <Label Text="Опция B" VerticalOptions="Center"/>
+                </StackLayout>
+                <Label x:Name="CheckSelectionLabel" Text="Ничего не выбрано" StyleClass="selectionLabel"/>
+
+                <!-- ОБЫЧНЫЕ КНОПКИ -->
+                <Label Text="ОБЫЧНЫЕ КНОПКИ" StyleClass="sectionTitle"/>
+                <StackLayout Spacing="10">
+                    <Button Text="Кнопка 1" StyleClass="btn-solid-red" Clicked="OnActionButtonClicked"/>
+                    <Button Text="Кнопка 2" StyleClass="btn-flat-gray" Clicked="OnActionButtonClicked"/>
+                    <Button Text="Кнопка 3" StyleClass="btn-outline-dark-text" Clicked="OnActionButtonClicked"/>
+                    <Button Text="Кнопка 4" StyleClass="btn-outline-red-text" Clicked="OnActionButtonClicked"/>
+                </StackLayout>
+
+                <!-- 16 КРУГЛЫХ КНОПОК -->
+                <Label Text="КРУГЛЫЕ КНОПКИ" StyleClass="sectionTitle"/>
+                <FlexLayout StyleClass="circleButtonsGrid" Wrap="Wrap" JustifyContent="Center">
+                    <Button x:Name="CircleBtn1" Text="›" StyleClass="circle-red" Clicked="OnCircleButtonClicked"/>
+                    <Button x:Name="CircleBtn2" Text="+" StyleClass="circle-red" Clicked="OnCircleButtonClicked"/>
+                    <Button x:Name="CircleBtn3" Text="▶" StyleClass="circle-red" Clicked="OnCircleButtonClicked"/>
+                    <Button x:Name="CircleBtn4" Text="✓" StyleClass="circle-red" Clicked="OnCircleButtonClicked"/>
+                    <Button x:Name="CircleBtn5" Text="›" StyleClass="circle-gray" Clicked="OnCircleButtonClicked"/>
+                    <Button x:Name="CircleBtn6" Text="+" StyleClass="circle-gray" Clicked="OnCircleButtonClicked"/>
+                    <Button x:Name="CircleBtn7" Text="▶" StyleClass="circle-gray" Clicked="OnCircleButtonClicked"/>
+                    <Button x:Name="CircleBtn8" Text="✓" StyleClass="circle-gray" Clicked="OnCircleButtonClicked"/>
+                    <Button x:Name="CircleBtn9" Text="›" StyleClass="circle-outline-dark" Clicked="OnCircleButtonClicked"/>
+                    <Button x:Name="CircleBtn10" Text="+" StyleClass="circle-outline-dark" Clicked="OnCircleButtonClicked"/>
+                    <Button x:Name="CircleBtn11" Text="▶" StyleClass="circle-outline-dark" Clicked="OnCircleButtonClicked"/>
+                    <Button x:Name="CircleBtn12" Text="✓" StyleClass="circle-outline-dark" Clicked="OnCircleButtonClicked"/>
+                    <Button x:Name="CircleBtn13" Text="›" StyleClass="circle-outline-red" Clicked="OnCircleButtonClicked"/>
+                    <Button x:Name="CircleBtn14" Text="+" StyleClass="circle-outline-red" Clicked="OnCircleButtonClicked"/>
+                    <Button x:Name="CircleBtn15" Text="▶" StyleClass="circle-outline-red" Clicked="OnCircleButtonClicked"/>
+                    <Button x:Name="CircleBtn16" Text="✓" StyleClass="circle-outline-red" Clicked="OnCircleButtonClicked"/>
+                    
+                </FlexLayout>
+
+                <!-- УВЕДОМЛЕНИЯ -->
+                <Label x:Name="NotificationLabel" Text="Готов к работе" StyleClass="notificationLabel" HorizontalOptions="Center"/>
+            </StackLayout>
+        </ScrollView>
+    </ContentPage>
+</CarouselPage>
